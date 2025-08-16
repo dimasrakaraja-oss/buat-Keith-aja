@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untuk Keith dari Nindy</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      font-family: "Georgia", serif;
+      text-align: center;
+      padding: 50px;
+      color: #4a148c;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 650px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease-in-out;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+    #message {
+      font-size: 1.2em;
+      line-height: 1.7;
+      min-height: 200px;
+      white-space: pre-line;
+    }
+    .signature {
+      margin-top: 30px;
+      font-style: italic;
+      color: #880e4f;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 24px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+    /* Tombol Play Musik */
+    #musicBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #f06292;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #musicBtn:hover {
+      background: #ec407a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Untuk Keith, dari Nindy</h1>
+    <div id="message"></div>
+    <div class="signature">
+      Dengan sepenuh hati,<br>
+      Nindy
+    </div>
+    <button id="musicBtn">💖 Putar Musik 💖</button>
+  </div>
+
+  <!-- Musik -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const text = 
+`Aku mungkin tak pandai merangkai kata, 
+tapi setiap detak jantungku berbisik satu hal sederhana: 
+aku sayang padamu, Keith — lebih dalam dari apa yang kau kira, 
+lebih luas dari apa yang dapat kau bayangkan. 
+
+Cintaku padamu bukan sekadar rasa, 
+ia adalah doa yang bersemayam di setiap langkah, 
+cahaya yang diam-diam menuntun kita 
+menuju hari-hari yang penuh makna. 
+
+Semoga engkau tahu, Keith, 
+bahwa di balik senyumku ada cinta yang tak bertepi, 
+cinta yang ingin terus tumbuh 
+bersama waktu, bersama kita.`;
+
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    window.onload = typeWriter;
+
+    // Animasi hati jatuh
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 5000);
+    }
+    setInterval(createHeart, 500);
+
+    // Musik tombol
+    const music = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    btn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        btn.textContent = "💖 Musik Berjalan 💖";
+      } else {
+        music.pause();
+        btn.textContent = "💖 Putar Musik 💖";
+      }
+    });
+  </script>
+</body>
+</html>
